@@ -258,7 +258,7 @@ PrefabInstance:
     - target: {fileID: 8649528732634853349, guid: 977455f60ffab407d826c488d344d241, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 2437969a2b17b41b0a10bef95252a284, type: 3}
+      objectReference: {fileID: 21300000, guid: 2500599bbd39417ab0f89ce12e88b47a, type: 3}
     - target: {fileID: 8649528732634853350, guid: 977455f60ffab407d826c488d344d241, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.5
@@ -273,7 +273,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8649528732634853350, guid: 977455f60ffab407d826c488d344d241, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 2560
+      value: 886
       objectReference: {fileID: 0}
     - target: {fileID: 8649528732634853350, guid: 977455f60ffab407d826c488d344d241, type: 3}
       propertyPath: m_SizeDelta.y
@@ -530,7 +530,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d515e46cd8ad4f01b600977b599ac782, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ea20837e122a4248adc38502cf51a901, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
