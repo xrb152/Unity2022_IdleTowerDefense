@@ -325,6 +325,8 @@ public class GameView : BaseView
     {
         AudioManager.instance.btnClickSfx.Play();
         GameManager.instance.uiManager.settingView.ShowView();
-       
+
+        // 设置页插屏：走统一节奏控制，延时后若玩家已经把设置关掉就放弃
+        InterstitialPolicy.OnSettingsOpened(() => GameManager.instance.uiManager.settingView.isShow);
     }
 }

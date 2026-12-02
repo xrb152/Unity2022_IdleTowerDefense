@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -206,6 +207,33 @@ public class AdManager : MonoBehaviour
 
         this.ShowInterstitialAd();
         return true;
+    }
+
+    /// <summary>
+    /// 延时展示插屏（同样带最小间隔节流）。
+    /// 延时是为了避开界面淡入/结算数字滚动，避免广告盖在动画上；间隔不够时协程内会直接跳过。
+    /// </summary>
+    /// <param name="delay">延时秒数，使用不受 timeScale 影响的真实时间</param>
+    /// <param name="canShow">延时结束时的二次确认，返回 false 则放弃本次插屏（例如玩家已经离开结算页）</param>
+    public void TryShowInterstitialAdDelayed(float delay, Func<bool> canShow = null)
+    {
+        StartCoroutine(TryShowInterstitialAdDelayedIE(delay, canShow));
+    }
+
+    private IEnumerator TryShowInterstitialAdDelayedIE(float delay, Func<bool> canShow)
+    {
+        if (delay > 0f)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+        }
+
+        if (canShow != null && !canShow())
+        {
+            Debug.Log("[广告] 延时结束但界面已切换，取消本次插屏");
+            yield break;
+        }
+
+        this.TryShowInterstitialAd();
     }
 
     /// <summary>

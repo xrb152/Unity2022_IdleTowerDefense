@@ -56,7 +56,8 @@ public class ResultView : BaseView
 
     IEnumerator ShowAds()
     {
-        yield return new WaitForSeconds(1.0f);
+        // 先让结算数字与进度条滚完，再交给统一策略决定弹不弹（真实时间，暂停时也照常计时）
+        yield return new WaitForSecondsRealtime(1.0f);
 
         // 玩家已经在看激励视频（点了 X2）时不要再弹插屏，避免两个广告打架
         if (adRequesting)
@@ -64,13 +65,10 @@ public class ResultView : BaseView
             yield break;
         }
 
-        // 结算插屏统一走 AdManager（带 30 秒节流），编辑器直连 Game 场景时没有 AdManager 就跳过
-        if (AdManager.Instance == null)
-        {
-            yield break;
-        }
+        bool isWin = GameManager.instance.currentState == GameManager.GAME_STATE.WIN;
 
-        AdManager.Instance.TryShowInterstitialAd();
+        // stillValid：延时结束时若玩家已点「领取奖励」离开结算页，就放弃本次插屏，避免广告盖在主界面上
+        InterstitialPolicy.OnResult(isWin, () => this.isShow);
     }
 
     public override void Start()
