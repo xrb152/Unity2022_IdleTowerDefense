@@ -113,14 +113,31 @@ public class SettingView : BaseView
         }
     }
 
+    /// <summary>
+    /// 前往抖音侧边栏（原「评价」入口改为引导用户从侧边栏进入小游戏）。
+    /// 真机走 TT.NavigateToScene；编辑器等非 WebGL 平台由 TikTokPlatform 占位实现直接回调成功。
+    /// </summary>
+    public void GoSidebar()
+    {
+        if (AudioManager.instance != null && AudioManager.instance.btnClickSfx != null)
+            AudioManager.instance.btnClickSfx.Play();
+
+        if (AdManager.Instance == null)
+        {
+            Debug.LogWarning("[侧边栏] AdManager 未初始化，无法跳转");
+            return;
+        }
+
+        AdManager.Instance.NavigateToScene(
+            () => Debug.Log("[侧边栏] 跳转成功"),
+            err => Debug.LogWarning("[侧边栏] 跳转失败：" + err));
+    }
+
+    /// <summary>
+    /// 兼容场景里已有的按钮事件绑定（Game.unity 该按钮仍指向 Rate），转发到侧边栏。
+    /// </summary>
     public void Rate()
     {
-#if UNITY_IOS
-        Application.OpenURL("");
-#endif
-
-#if UNITY_ANDROID
- Application.OpenURL("https://play.google.com/store/apps/details?id=" + Application.identifier);
-#endif
+        GoSidebar();
     }
 }
