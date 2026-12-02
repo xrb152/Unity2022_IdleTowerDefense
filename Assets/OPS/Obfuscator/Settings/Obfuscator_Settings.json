@@ -373,7 +373,7 @@
         {
           "Type" : "Bool",
           "Key" : "Enable_Add_Random_Code",
-          "Value" : "False",
+          "Value" : "True",
           "Values" : null
         }
       ]
@@ -400,7 +400,7 @@
         {
           "Type" : "Bool",
           "Key" : "Enable_Assembly_Suppress_ILDasm",
-          "Value" : "False",
+          "Value" : "True",
           "Values" : null
         }
       ]
@@ -411,7 +411,7 @@
         {
           "Type" : "Bool",
           "Key" : "Enable_AntiTampering_Protection",
-          "Value" : "False",
+          "Value" : "True",
           "Values" : null
         }
       ]
