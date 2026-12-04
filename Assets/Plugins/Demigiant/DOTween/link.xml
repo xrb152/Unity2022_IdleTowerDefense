@@ -1,0 +1,8 @@
+<linker>
+  <!--
+    DOTween 是预编译 DLL，补间靠反射与委托驱动。
+    WebGL(IL2CPP) 打包时会做代码裁剪，被裁掉的部分不会报错，只是补间静默不跑，
+    表现就是 UI 卡在 CanvasGroup.alpha=0 看不见。这里整包保留，防止再踩。
+  -->
+  <assembly fullname="DOTween" preserve="all" />
+</linker>

@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -120,17 +119,9 @@ public class RetriveView : BaseView
 
     public void Exit()
     {
-        DOTween.To(() => canvasGroup.alpha, x => canvasGroup.alpha = x, 0.0f, 0.5f).SetEase(Ease.Linear)
-          .OnComplete(() => {
-
-              canvasGroup.alpha = 0.0f;
-              canvasGroup.interactable = false;
-              canvasGroup.blocksRaycasts = false;
-              isShow = false;
-              GameManager.instance.uiManager.resultView.ShowView();
-          });
-
-       
+        // 淡出后弹结算页。走基类的非缩放时间淡出（不再用 DOTween），
+        // 否则 timeScale=0 或补间失效时，这段 OnComplete 永远不执行，玩家点了退出也看不到结算。
+        HideView(() => GameManager.instance.uiManager.resultView.ShowView());
     }
 
     public override void SetLangText()
