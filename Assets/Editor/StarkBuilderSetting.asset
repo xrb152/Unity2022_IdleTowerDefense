@@ -52,7 +52,7 @@ MonoBehaviour:
   NativeWhiteListRegex:
   - com.bytedance.starksdk
   - _Backup~
-  _appId: tt22e2545fbc9f0e3902
+  _appId: tt12db64668ca869c607
   version: 
   autoVersion: 0
   _webglPackagePath: D:\ZhiYeProject\Unity2022_IdleTowerDefense\tt-minigame\tt-minigame
